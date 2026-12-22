@@ -1,0 +1,12 @@
+{
+  "name": "irontrack",
+  "version": "1.0.0",
+  "description": "Simple workout log web app with Express volume/PR calculation and localStorage persistence.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
