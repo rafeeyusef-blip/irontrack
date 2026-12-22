@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IronTrack — Workout Log</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>IronTrack</h1>
+      <p class="subtitle">Log your lifts. Server-calculated volume &amp; PRs.</p>
+    </header>
+
+    <section class="card">
+      <div class="quick-add">
+        <span class="label">Quick fill:</span>
+        <button type="button" class="btn-chip" data-exercise="Bench Press">Bench Press</button>
+        <button type="button" class="btn-chip" data-exercise="Squat">Squat</button>
+        <button type="button" class="btn-chip" data-exercise="Deadlift">Deadlift</button>
+        <button type="button" class="btn-chip" data-exercise="Overhead Press">OHP</button>
+      </div>
+
+      <form id="workout-form" novalidate>
+        <div class="form-group">
+          <label for="exercise">Exercise Name</label>
+          <input type="text" id="exercise" placeholder="e.g., Bench Press" maxlength="60" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="sets">Sets</label>
+            <input type="number" id="sets" placeholder="3" min="1" step="1" />
+          </div>
+          <div class="form-group">
+            <label for="reps">Reps</label>
+            <input type="number" id="reps" placeholder="8" min="1" step="1" />
+          </div>
+          <div class="form-group">
+            <label for="weight">Weight (lbs)</label>
+            <input type="number" id="weight" placeholder="135" min="0" step="0.5" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary">+ Add Entry</button>
+      </form>
+
+      <div id="error-box" class="error-box hidden" role="alert"></div>
+    </section>
+
+    <section class="card">
+      <h2>Summary <span class="badge">from server</span></h2>
+      <div class="summary-grid">
+        <div class="stat">
+          <span class="stat-label">Total Sets</span>
+          <span id="total-sets" class="stat-value">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Total Reps</span>
+          <span id="total-reps" class="stat-value">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Total Volume</span>
+          <span id="total-volume" class="stat-value">0 lbs</span>
+        </div>
+      </div>
+
+      <div class="pr-section">
+        <h3>Personal Records (PRs)</h3>
+        <ul id="pr-list" class="pr-list">
+          <li class="muted">No PRs yet. Add a lift above.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="log-header">
+        <h2>Workout Log</h2>
+        <button type="button" id="clear-all-btn" class="btn-danger-outline hidden">Clear All</button>
+      </div>
+      <ul id="workout-list" class="workout-list">
+        <li class="muted">No entries logged yet.</li>
+      </ul>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
